@@ -5,13 +5,15 @@
 By counting active entries on either side of the maximum, we prove Baxter and Shattuck's Conjecture 22(2) (arXiv:1309.7111v2, p. 19) and Beaton and Britt's Conjecture 6.1(1) (arXiv:2612.16039v2, p. 18): the vincular patterns 14-2-3, 2-14-3, 2-41-3 and 3-2-14 have equal avoidance counts in every size. Inserting the maximum in a 14-2-3 avoider gives a rule on lists of active counts. We show that permuting the costs of successive cuts preserves the distribution of the residual lists. This recovers the full two-variable label distribution of the semi-Baxter succession rule.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25476755](https://doi.org/10.5281/zenodo.25476755)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25476754](https://doi.org/10.5281/zenodo.25476754)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [beaton-britt-semi-baxter-wilf-equivalence](https://mathesis-omega-research.apps.chrono-ai.fun/papers/beaton-britt-semi-baxter-wilf-equivalence?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/beaton-britt-semi-baxter-wilf-equivalence?version=2
+Haobo Ma, Wenlin Zhang (2026). Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt. Mathesis, version 2. https://doi.org/10.5281/zenodo.25476755
 
 ## Statement progress
 
