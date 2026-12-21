@@ -1,0 +1,48 @@
+{
+  "app_actor": 5732095,
+  "bootstrap_sha256": "b708c9d86142e3e83e4b0a206b0d3e84bff3177119c498467ab062e860111d08",
+  "branch": "main",
+  "repository": "mathesis-papers/10.5281-zenodo.25476754-semi-baxter-numbers-for-14-2-3-avoiders-proofs-of-conjectures-of-baxter-and",
+  "ruleset": {
+    "bypass_actors": [
+      {
+        "actor_id": 5732095,
+        "actor_type": "Integration",
+        "bypass_mode": "always"
+      },
+      {
+        "actor_id": 5,
+        "actor_type": "RepositoryRole",
+        "bypass_mode": "always"
+      }
+    ],
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "~DEFAULT_BRANCH"
+        ]
+      }
+    },
+    "enforcement": "active",
+    "name": "Mathesis paper proof",
+    "rules": [
+      {
+        "parameters": {
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "Mathesis paper proof",
+              "integration_id": 15368
+            }
+          ],
+          "strict_required_status_checks_policy": true
+        },
+        "type": "required_status_checks"
+      }
+    ],
+    "target": "branch"
+  },
+  "schema": "mathesis.paper-harness-protection.v1",
+  "state": "create_attempted"
+}
