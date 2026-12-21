@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 68945,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "136ad8e3450088cdfcfb263da38257c33f64c293e85f6fcb543c097a11e89ab0",
+      "sha256": "136ad8e3450088cdfcfb263da38257c33f64c293e85f6fcb543c097a11e89ab0"
+    },
+    "source": {
+      "bytes": 8066,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "6495afc907a0c34f846110b29173c0fb528879c39cfcba8021ab342369d15b7e",
+      "sha256": "6495afc907a0c34f846110b29173c0fb528879c39cfcba8021ab342369d15b7e"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "By counting active entries on either side of the maximum, we prove Baxter and Shattuck's Conjecture 22(2) (arXiv:1309.7111v2, p. 19) and Beaton and Britt's Conjecture 6.1(1) (arXiv:2612.16039v2, p. 18): the vincular patterns 14-2-3, 2-14-3, 2-41-3 and 3-2-14 have equal avoidance counts in every size. Inserting the maximum in a 14-2-3 avoider gives a rule on lists of active counts. We show that permuting the costs of successive cuts preserves the distribution of the residual lists. This recovers the full two-variable label distribution of the semi-Baxter succession rule.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "d641cfeb294e9f3061ed2a0936b3f8f201c4b063",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Equinumerosity.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 68945,
+      "sha256": "136ad8e3450088cdfcfb263da38257c33f64c293e85f6fcb543c097a11e89ab0",
+      "url": "/api/v1/collected-papers/beaton-britt-semi-baxter-wilf-equivalence/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-21T07:44:15.282258106Z",
+    "record": "beaton-britt-semi-baxter-wilf-equivalence",
+    "repository_name": "10.5281-zenodo.25476754-semi-baxter-numbers-for-14-2-3-avoiders-proofs-of-conjectures-of-baxter-and",
+    "source": {
+      "bytes": 8066,
+      "sha256": "6495afc907a0c34f846110b29173c0fb528879c39cfcba8021ab342369d15b7e",
+      "url": "/api/v1/collected-papers/beaton-britt-semi-baxter-wilf-equivalence/files/source?version=2"
+    },
+    "title": "Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-21T07:44:15.282258106Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "beaton-britt-semi-baxter-wilf-equivalence"
+  }
+}

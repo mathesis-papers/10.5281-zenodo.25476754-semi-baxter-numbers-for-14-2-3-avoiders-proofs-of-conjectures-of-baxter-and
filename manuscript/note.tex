@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Vincular pattern avoidance; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\pat}[1]{\text{\normalfont #1}}
+\title{Semi-Baxter numbers for 14-2-3 avoiders:\\ proofs of conjectures of Baxter and Shattuck\\ and of Beaton and Britt}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+By counting active entries on either side of the maximum, we prove
+Baxter and Shattuck's Conjecture 22(2) (arXiv:1309.7111v2, p.~19)
+and Beaton and Britt's Conjecture 6.1(1) (arXiv:2612.16039v2, p.~18):
+the vincular patterns 14-2-3, 2-14-3, 2-41-3 and 3-2-14 have equal
+avoidance counts in every size.
+Inserting the maximum in a 14-2-3 avoider gives a rule on lists of active counts.
+We show that permuting the costs of successive cuts preserves the
+distribution of the residual lists. This recovers the full two-variable label distribution
+of the semi-Baxter succession rule.
+\end{abstract}
+
+\section{The two statistics}
+Write $A_n(P)$ for the number of permutations of $1,\ldots,n$ avoiding $P$.
+An occurrence has the indicated relative order, with consecutive positions
+required wherever there is no dash. Thus $\pat{14-2-3}$ occurs if
+$\pi_i<\pi_j<\pi_\ell<\pi_{i+1}$ for some $i+1<j<\ell$.
+Write $P\equiv Q$ if $A_n(P)=A_n(Q)$ for all $n\ge0$.
+Baxter and Shattuck \cite[\S6, p.~19, Conjecture~22(2)]{BS}
+conjectured ``$\pat{14-2-3}\equiv\pat{2-14-3}$.'' Beaton and Britt
+\cite[\S6.2, p.~18, Conjecture~6.1(1)]{BB} write
+``The following four vincular patterns are Wilf-equivalent:
+$\pat{2-14-3}\equiv\pat{2-41-3}\equiv\pat{14-2-3}\equiv\pat{3-2-14}$.''
+
+We join the two pairs in \cite[Table~1, p.~4]{BB} by recovering the
+succession rule of Bouvel, Guerrini, Rechnitzer and Rinaldi
+\cite[Propositions~3 and~5]{BG}. They append a letter on the right.
+We insert a new maximum. Our rule holds after summing over all
+parents of a given size.
+
+\begin{theorem}\label{main}
+In permutations of $1,\ldots,n$ avoiding the vincular pattern
+$\pat{14-2-3}$, call an entry active if the larger letters to its right
+form a decreasing sequence. Let $k$ count active entries up to and
+including $n$, and let $h$ be one plus the number of active entries
+after $n$. For $n\ge1$ the multiplicities of $(h,k)$ are given by
+starting with $(1,1)$ at size one and iterating $n-1$ times the rule
+\begin{equation}\label{rule}
+(h,k)\longrightarrow
+\begin{cases}
+(j,k+1) & 1\le j\le h,\\
+(h+k+1-i,i) & 1\le i\le k.
+\end{cases}
+\end{equation}
+Each label on the right contributes once per copy of the parent.
+\end{theorem}
+
+\section{Inserting the maximum}
+Deleting the maximum preserves avoidance. Indeed, if the deletion
+creates a forbidden occurrence using the newly adjacent pair, replacing
+its second letter by the deleted maximum gives an occurrence before
+deletion. In the other direction a new occurrence must use the inserted
+maximum as the second letter. Hence the legal gaps are the front gap
+and those immediately after active entries. This generates each avoider
+exactly once.
+
+Divide the word just after each right-to-left maximum (an entry larger
+than all later entries). In each block count the active entries, including
+its last letter. Write the resulting list of positive counts as $w$.
+The first block ends at the maximum, so its count is $k$ and the sum
+of the other counts is $h-1$.
+
+For an active entry $x$ other than a block end, the first larger entry
+to its right is the end of its block. Indeed, that larger entry exceeds
+all subsequent letters by activity, and any intervening letter is smaller
+than $x$. An insertion to the right of $x$ destroys its activity precisely
+when this first larger entry precedes the insertion, since the two then
+form an increasing pair above $x$. Old block ends stay active, and
+inactive entries retain their witnessing pair.
+
+Consequently, if the insertion passes $r$ whole blocks and $d$ active
+entries in the next block of count $b$, then
+\begin{equation}\label{cut}
+(b_1,\ldots,b_r,b,v)\longmapsto (1+r+d,b-d,v),
+\qquad 0\le d<b,
+\end{equation}
+where $v$ denotes the remaining list. Indeed, the new first block
+contains the $r$ old ends, those $d$ entries and the new maximum.
+The later blocks retain their active entries to the right of the gap.
+Here $d=0$ means insertion at the front or just after a block end.
+Passing all $r$ blocks gives the singleton $(1+r)$, also for the empty
+parent. These choices account for every legal gap.
+
+The two statistics alone need not predict the children. For example, $12$
+has list $(2)$ and label $(1,2)$. Inserting $3$ at the end gives list
+$(2)$ again, with label $(1,2)$, absent from \eqref{rule}. The proof
+will redistribute the contributions of such insertions across a level.
+
+\section{Commuting cuts}
+Work with finite integer linear combinations of lists, identifying each
+list with its basis vector. A cut deletes $r$ whole parts from the left
+and decreases the next part by $d$ without erasing it, at cost $r+d$.
+Deleting the entire list costs its length. Let $K_j$ sum the residual
+lists of all cuts of cost $j$, and put $S_i=\sum_{j\ge i}K_j$.
+All such sums are finite on each input since cost is bounded by the sum
+of the parts. Write $P_b$ for prepending $b$. By \eqref{cut} the
+distribution $F_n$ of lists at size $n$ satisfies
+\[
+ F_0=(),\qquad F_{n+1}=TF_n,\qquad T=\sum_{j\ge0} P_{j+1}K_j .
+\]
+
+Let $B$ delete the first part and $L$ decrease it by one, returning the
+zero vector if it is one. Both kill the empty list. Set $C=L+B$ and
+$D=BL$, with the rightmost operator applied first. Then
+\[
+ K_j=\sum_{r=0}^j L^{j-r}B^r,\quad K_0=I,\quad K_1=C,\quad
+ K_{j+2}=CK_{j+1}-DK_j .
+\]
+Indeed $K_{j+1}=LK_j+B^{j+1}$, so $BK_{j+1}-BLK_j=B^{j+2}$.
+Summing gives $S_{i+2}=CS_{i+1}-DS_i$.
+
+\begin{lemma}\label{commute}
+For all $n,j\ge0$ we have $K_j S_0 F_n=S_0 K_j F_n$.
+\end{lemma}
+\begin{proof}
+Let $U_n$ be the span of $L^iF_m$ for $i\ge0$ and $0\le m\le n$.
+On $y_i=L^iTx$ we have
+\[
+ By_i=S_i x,\qquad Cy_i=y_{i+1}+S_i x,\qquad Dy_i=S_{i+1}x,
+\]
+since lowering the new first part $i$ times leaves just the terms
+of cost at least $i$. Hence
+\[
+ CDy_i=CS_{i+1}x=S_{i+2}x+DS_i x=DCy_i.
+\]
+This proves commutation on all generators of $U_n$, including the
+size-zero case where both operators vanish.
+
+We also need invariance. It holds for $U_0$. If $C,D$ preserve
+$U_n$, the recurrence shows that every $K_j$ and hence every $S_i$
+preserves $U_n$. Taking $x=F_n$ in the displayed formulas shows
+that $C,D$ send every new generator of $U_{n+1}$ into $U_{n+1}$.
+This completes the induction. On $U_n$ all $K_j$ are therefore
+polynomials in two commuting endomorphisms. They commute pairwise,
+and summing one index proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{multi}
+For $n,m\ge0$ take one block list for each $\pat{14-2-3}$ avoider
+of size $n$, dividing the word after each right-to-left maximum and
+counting in each block the entries whose larger successors decrease.
+Perform $m$ successive cuts of prescribed nonnegative integer costs,
+counting each choice once. A cut drops $r$ initial parts and subtracts
+$d\ge0$ from the next part, leaving it positive, at cost $r+d$.
+Removing the whole list costs its length. For each residual list the
+number of ways to obtain it is invariant under any permutation of
+the prescribed costs.
+\end{corollary}
+\begin{proof}
+For costs $c_1,\ldots,c_m$ the number is the coefficient of the
+residual list in $K_{c_m}\cdots K_{c_1}F_n$. The proof of
+Lemma~\ref{commute} shows that each factor preserves $U_n$ and
+any two factors commute there. Adjacent swaps therefore suffice.
+\end{proof}
+
+\section{Recovering the semi-Baxter rule}
+\begin{proof}[Proof of Theorem~\ref{main}]
+At size one the list is $(1)$. At size $n+1$ consider a list $(k,v)$
+with tail sum $h-1$. Cuts that stop inside the first part, including
+the cut of cost zero, give
+\[
+ (i,k+1-i,v),\quad 1\le i\le k,
+\]
+with labels $(h+k+1-i,i)$. These supply the second row of \eqref{rule}.
+
+For cuts passing the first part, group the children by their new first
+part $j+2$. The distribution of their tails is
+\[
+ K_jBF_{n+1}=K_jS_0F_n=S_0K_jF_n .
+\]
+The first equality drops the part prepended by $T$, and the second is
+Lemma~\ref{commute}. Now $K_jF_n$ is exactly the tail distribution
+of parents at size $n+1$ whose first part is $j+1$, by the definition
+of $T$. Thus, over this whole level, we can instead increase each
+parent's first part by one and take all cuts of its tail, ignoring cost.
+
+In a tail of sum $h-1$ there is one cut for every residual sum from
+$0$ to $h-1$: discard the required number of units from the left,
+erasing a part when it is exhausted. This gives precisely the labels
+$(1,k+1),\ldots,(h,k+1)$, completing the first row.
+\end{proof}
+
+\begin{corollary}
+Let $A_n(P)$ count permutations of $1,\ldots,n$ avoiding the
+vincular pattern $P$, with undashed letters required to be adjacent.
+For every $n\ge0$,
+\[
+ A_n(\pat{14-2-3})=A_n(\pat{2-14-3})=
+ A_n(\pat{2-41-3})=A_n(\pat{3-2-14}).
+\]
+\end{corollary}
+\begin{proof}
+For $n>0$, Bouvel et al.\ \cite[pp.~6--7, Propositions~3 and~5]{BG}
+give exactly \eqref{rule}, rooted at $(1,1)$, for the
+$\pat{2-41-3}$ and $\pat{2-14-3}$ classes. Summing the multiplicities
+in Theorem~\ref{main} therefore gives their common count.
+Kasraoui \cite[Corollary~1.7(b), p.~5]{K} even equates the occurrence
+distributions of those two middle-adjacency patterns.
+By Baxter and Shattuck \cite[Theorem~20, pp.~17--18]{BS},
+$\pat{14-2-3}$ and $\pat{41-2-3}$ are Wilf-equivalent. Reversing
+the word sends $\pat{41-2-3}$ to $\pat{3-2-14}$ and preserves the
+required adjacency. At size zero all four classes contain the empty word.
+\end{proof}
+
+\begin{corollary}\label{bar}
+A permutation avoids $1\bar{3}524$ exactly when it avoids
+$\pat{14-2-3}$, and avoids $21\bar{3}54$ exactly when it avoids
+$\pat{2-14-3}$. Here barred avoidance requires every copy of the
+unbarred letters to extend to the full pattern. The two barred
+patterns thus have equal avoidance counts at every size.
+\end{corollary}
+\begin{proof}
+Baxter and Shattuck \cite[p.~19, after Conjecture~22]{BS} attribute
+this translation to Tenner's classification \cite[Theorem~5.1]{T}.
+Here is a direct proof.
+For each pattern take a subsequence ordered as its unbarred letters.
+Denote its two middle
+values by $u<v$. Avoidance of the barred pattern requires that every
+such subsequence admit an extra letter of value in $(u,v)$ between
+the positions of its minimum and maximum.
+If the extension fails, scan from that minimum to that maximum.
+The first letter above $v$ is immediately preceded by one below $u$,
+since $u,v$ both lie outside the scanned segment.
+Using this adjacent pair with the same $u,v$ gives the corresponding
+vincular occurrence, respectively $\pat{14-2-3}$ or $\pat{2-14-3}$.
+Conversely an adjacent pair leaves no room for the extension.
+
+\end{proof}
+
+\paragraph{Occurrence counts.}
+The conjectures concern avoidance. Their extension to equality of
+occurrence distributions fails already at size five.
+In $15234$ the first two letters start three occurrences of
+$\pat{14-2-3}$, one for each pair chosen from $234$.
+In a word of size five the adjacent ascent of $\pat{2-14-3}$ must
+start at position two or three. Each start allows at most two choices
+of the other positions. Both starts cannot contribute, since an
+occurrence starting its ascent at position two forces the third letter
+to exceed the first two, whereas the second ascent would need an
+earlier letter above its lower endpoint. Thus there are at most two
+occurrences of $\pat{2-14-3}$. Below size five there is at most one
+occurrence, so equal avoidance counts imply equal distributions.
+
+\paragraph{The companion conjecture.}
+Beaton and Britt \cite[\S6.2, p.~18, Conjecture~6.1(2)]{BB} also write
+``The following two vincular patterns are Wilf-equivalent:
+$\pat{13-24}\equiv\pat{24-13}$.'' Kasraoui
+\cite[Corollary~1.7(c), p.~5]{K} gives equality of their occurrence
+distributions, which implies this conjecture by taking zero occurrences.
+\section{Formal statements and finite counts}
+In Lean, \href{https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Insertion.lean}{\texttt{avoiderLevelEquiv}}
+implements insertion at legal gaps.
+\href{https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Equinumerosity.lean}{\texttt{level\_eq}} identifies the
+block distribution of avoiders with $F_n$, storing each part $b$ as
+$b-1$. Together with
+\href{https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/BlockDistribution.lean}{\texttt{all\_levels\_labels}}
+this gives Theorem~\ref{main}. In the latter file
+\texttt{cuts\_commute} gives the two-factor identity on the invariant
+span and \texttt{suffix\_distribution} gives the tail equality used
+in the proof. Corollary~\ref{multi} extends the identity to arbitrary
+cost lists by the written argument above.
+\href{https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/AdjacentSwap.lean}{\texttt{middle\_patterns\_ncard}}
+equates the two middle-adjacency counts, and
+\href{https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Equinumerosity.lean}{\texttt{Equinumerosity.result}}
+equates the first two counts in Corollary~4, including size zero.
+The fourth count follows from the written reversal argument and Theorem~20
+above. Corollary~\ref{bar} and the size-five obstruction are written proofs.
+The separate equivalence of $\pat{13-24}$ and $\pat{24-13}$
+in \cite[Conjecture~6.1(2)]{BB} is formalized by
+\href{https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/BeatonBrittWilfEquivalence.lean}{\texttt{BeatonBrittWilfEquivalence.result}}.
+
+For an independent finite comparison, \texttt{check.py} tests all
+quadruples of positions in each permutation through size eight.
+For $n=0,\ldots,8$ the four counts agree term by term:
+\[
+ 1,\ 1,\ 2,\ 6,\ 23,\ 104,\ 530,\ 2958,\ 17734.
+\]
+For $1\le n\le8$ every multiplicity of $(h,k)$ also agrees with
+\eqref{rule}.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{BS} A.~M. Baxter and M. Shattuck,
+\emph{Some Wilf-equivalences for vincular patterns},
+J. Combin. 6 (2015), 19--45.
+\href{https://doi.org/10.4310/JOC.2015.v6.n1.a2}{doi:10.4310/JOC.2015.v6.n1.a2}.
+Numbering follows \href{https://arxiv.org/pdf/1309.7111v2}{arXiv:1309.7111v2}.
+
+\bibitem{BB} N. Beaton and N. Britt,
+\emph{23-1-4 avoiding permutations and the powered Catalan numbers},
+\href{https://arxiv.org/pdf/2612.16039v2}{arXiv:2612.16039v2} (2026).
+
+\bibitem{BG} M. Bouvel, V. Guerrini, A. Rechnitzer and S. Rinaldi,
+\emph{Semi-Baxter and strong-Baxter: two relatives of the Baxter sequence},
+SIAM J. Discrete Math. 32 (2018), 2795--2819.
+\href{https://doi.org/10.1137/17M1126734}{doi:10.1137/17M1126734}.
+Numbering follows \href{https://arxiv.org/pdf/1702.04529v3}{arXiv:1702.04529v3}.
+
+\bibitem{K} A. Kasraoui, \emph{New Wilf-equivalence results for dashed patterns},
+\href{https://arxiv.org/pdf/1201.4317v1}{arXiv:1201.4317v1} (2012).
+
+\bibitem{T} B. E. Tenner, \emph{Coincidental pattern avoidance},
+J. Combin. 4 (2013), 311--326.
+\href{https://doi.org/10.4310/JOC.2013.v4.n3.a3}{doi:10.4310/JOC.2013.v4.n3.a3}.
+Numbering follows \href{https://arxiv.org/pdf/1301.6096v1}{arXiv:1301.6096v1}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,199 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:beaton-britt-semi-baxter-wilf-equivalence:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "d641cfeb294e9f3061ed2a0936b3f8f201c4b063",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Equinumerosity.lean"
+      },
+      "lineage": "collected:beaton-britt-semi-baxter-wilf-equivalence:s1",
+      "macros": {
+        "\\pat": "\\text{\\normalfont #1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "beaton-britt-semi-baxter-wilf-equivalence",
+      "scope": "in_scope",
+      "statement": "In permutations of $1,\\ldots,n$ avoiding the vincular pattern\n$\\pat{14-2-3}$, call an entry active if the larger letters to its right\nform a decreasing sequence. Let $k$ count active entries up to and\nincluding $n$, and let $h$ be one plus the number of active entries\nafter $n$. For $n\\ge1$ the multiplicities of $(h,k)$ are given by\nstarting with $(1,1)$ at size one and iterating $n-1$ times the rule\n\\begin{equation}\n(h,k)\\longrightarrow\n\\begin{cases}\n(j,k+1) & 1\\le j\\le h,\\\\\n(h+k+1-i,i) & 1\\le i\\le k.\n\\end{cases}\n\\end{equation}\nEach label on the right contributes once per copy of the parent.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt",
+      "toolchain": null,
+      "version": 2,
+      "work": "beaton-britt-semi-baxter-wilf-equivalence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:beaton-britt-semi-baxter-wilf-equivalence:2:s2",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "d641cfeb294e9f3061ed2a0936b3f8f201c4b063",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Equinumerosity.lean"
+      },
+      "lineage": "collected:beaton-britt-semi-baxter-wilf-equivalence:s2",
+      "macros": {
+        "\\pat": "\\text{\\normalfont #1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "beaton-britt-semi-baxter-wilf-equivalence",
+      "scope": "in_scope",
+      "statement": "For all $n,j\\ge0$ we have $K_j S_0 F_n=S_0 K_j F_n$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt",
+      "toolchain": null,
+      "version": 2,
+      "work": "beaton-britt-semi-baxter-wilf-equivalence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:beaton-britt-semi-baxter-wilf-equivalence:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "d641cfeb294e9f3061ed2a0936b3f8f201c4b063",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Equinumerosity.lean"
+      },
+      "lineage": "collected:beaton-britt-semi-baxter-wilf-equivalence:s3",
+      "macros": {
+        "\\pat": "\\text{\\normalfont #1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "beaton-britt-semi-baxter-wilf-equivalence",
+      "scope": "in_scope",
+      "statement": "For $n,m\\ge0$ take one block list for each $\\pat{14-2-3}$ avoider\nof size $n$, dividing the word after each right-to-left maximum and\ncounting in each block the entries whose larger successors decrease.\nPerform $m$ successive cuts of prescribed nonnegative integer costs,\ncounting each choice once. A cut drops $r$ initial parts and subtracts\n$d\\ge0$ from the next part, leaving it positive, at cost $r+d$.\nRemoving the whole list costs its length. For each residual list the\nnumber of ways to obtain it is invariant under any permutation of\nthe prescribed costs.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt",
+      "toolchain": null,
+      "version": 2,
+      "work": "beaton-britt-semi-baxter-wilf-equivalence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:beaton-britt-semi-baxter-wilf-equivalence:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "d641cfeb294e9f3061ed2a0936b3f8f201c4b063",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Equinumerosity.lean"
+      },
+      "lineage": "collected:beaton-britt-semi-baxter-wilf-equivalence:s4",
+      "macros": {
+        "\\pat": "\\text{\\normalfont #1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "beaton-britt-semi-baxter-wilf-equivalence",
+      "scope": "in_scope",
+      "statement": "Let $A_n(P)$ count permutations of $1,\\ldots,n$ avoiding the\nvincular pattern $P$, with undashed letters required to be adjacent.\nFor every $n\\ge0$,\n\\[\n A_n(\\pat{14-2-3})=A_n(\\pat{2-14-3})=\n A_n(\\pat{2-41-3})=A_n(\\pat{3-2-14}).\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt",
+      "toolchain": null,
+      "version": 2,
+      "work": "beaton-britt-semi-baxter-wilf-equivalence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:beaton-britt-semi-baxter-wilf-equivalence:2:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "d641cfeb294e9f3061ed2a0936b3f8f201c4b063",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d641cfeb294e9f3061ed2a0936b3f8f201c4b063/D5/S3/Combinatorics/Permutation/SemiBaxter/Equinumerosity.lean"
+      },
+      "lineage": "collected:beaton-britt-semi-baxter-wilf-equivalence:s5",
+      "macros": {
+        "\\pat": "\\text{\\normalfont #1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "beaton-britt-semi-baxter-wilf-equivalence",
+      "scope": "in_scope",
+      "statement": "A permutation avoids $1\\bar{3}524$ exactly when it avoids\n$\\pat{14-2-3}$, and avoids $21\\bar{3}54$ exactly when it avoids\n$\\pat{2-14-3}$. Here barred avoidance requires every copy of the\nunbarred letters to extend to the full pattern. The two barred\npatterns thus have equal avoidance counts at every size.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Semi-Baxter numbers for 14-2-3 avoiders: proofs of conjectures of Baxter and Shattuck and of Beaton and Britt",
+      "toolchain": null,
+      "version": 2,
+      "work": "beaton-britt-semi-baxter-wilf-equivalence"
+    }
+  ]
+}
